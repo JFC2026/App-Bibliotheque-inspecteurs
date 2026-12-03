@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibliothèque des Inspecteurs — IG RHDP</title>
+<meta name="theme-color" content="#ED7D00">
+<meta name="description" content="Bibliothèque des Inspecteurs de l'Inspection Générale du RHDP : textes fondateurs, référentiel de contrôle, modèles, déontologie, méthode, glossaire et FAQ.">
+<link id="favicon" rel="icon" href="">
+<link id="appletouch" rel="apple-touch-icon" href="">
+<style>
+:root{
+  --orange:#ED7D00; --orange-d:#C96800; --orange-soft:#FDF3E8;
+  --green:#009A44; --green-d:#007A36; --green-soft:#EAF6EF;
+  --ink:#201C18; --muted:#6B6358; --faint:#948B7E;
+  --line:#E7E3DB; --line-s:#F0ECE4;
+  --bg:#FFFFFF; --sand:#FBF9F5; --sand-2:#F6F2EB;
+  --radius:12px; --radius-s:8px;
+  --maxw:1180px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--sand-2);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:var(--orange-d);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:700}
+p{margin:0 0 1em}
+::selection{background:#FBD9AE}
+
+/* ===== Header band ===== */
+.topband{background:var(--orange);color:#fff}
+.topband-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:18px;padding:16px 22px}
+.logo-box{background:#fff;border-radius:10px;padding:7px;flex:0 0 auto;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.logo-box img{display:block;width:62px;height:62px;object-fit:contain;border-radius:4px}
+.head-titles{flex:1 1 auto;min-width:0}
+.head-ig{font-size:12px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;opacity:.95}
+.head-sub{font-size:12.5px;font-weight:600;opacity:.92;margin-top:1px}
+.head-app{font-family:var(--serif);font-size:25px;font-weight:700;margin-top:6px;letter-spacing:.2px}
+.head-right{flex:0 0 auto;text-align:right;align-self:flex-start}
+.conf-tag{display:inline-block;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:3px 11px;font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.greenline{height:4px;background:var(--green)}
+
+/* ===== Toolbar ===== */
+.toolbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 22px}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--ink)}
+.search-wrap{position:relative;flex:1 1 auto;max-width:460px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:999px;padding:10px 14px 10px 38px;font-size:14.5px;font-family:inherit;background:var(--sand);outline:none}
+.search-wrap input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px var(--orange-soft)}
+.search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:15px}
+.tbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:inherit}
+.tbtn:hover{border-color:var(--orange);color:var(--orange-d)}
+.tbtn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.tbtn.primary:hover{background:var(--orange-d)}
+.tbtn .i{font-size:15px}
+.spacer{flex:1 1 auto}
+
+/* ===== Layout ===== */
+.shell{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:262px 1fr;gap:0;align-items:start}
+.sidebar{position:sticky;top:59px;align-self:start;height:calc(100vh - 59px);overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);padding:18px 12px 60px}
+.nav-group{margin-bottom:16px}
+.nav-group-t{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:4px 12px;margin-bottom:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--ink);font-size:14.5px;font-weight:500;cursor:pointer}
+.nav a .ni{width:20px;text-align:center;flex:0 0 auto;opacity:.8}
+.nav a:hover{background:var(--sand);text-decoration:none}
+.nav a.active{background:var(--orange-soft);color:var(--orange-d);font-weight:700}
+.nav a.active .ni{opacity:1}
+
+.main{min-width:0;background:var(--bg);min-height:100vh;padding:34px 40px 90px;border-right:1px solid var(--line)}
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.sec-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d);font-weight:700;margin-bottom:8px}
+.sec-h1{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.sec-lead{color:var(--muted);font-size:16px;max-width:70ch;margin-bottom:26px}
+.rule{height:1px;background:var(--line);border:0;margin:30px 0}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;background:#fff}
+.card.soft{background:var(--sand)}
+.card h3{font-size:16.5px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:0}
+.card.link{cursor:pointer;transition:border-color .15s,transform .1s}
+.card.link:hover{border-color:var(--orange);transform:translateY(-1px)}
+.card .cnum{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--orange-soft);color:var(--orange-d);font-weight:700;font-size:14px;margin-bottom:10px}
+
+.pill{display:inline-block;background:var(--sand-2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 4px 6px 0}
+.pill.g{background:var(--green-soft);border-color:#CDE9D7;color:var(--green-d)}
+.pill.o{background:var(--orange-soft);border-color:#F6DBB9;color:var(--orange-d)}
+
+.callout{border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.callout.g{border-left-color:var(--green);background:var(--green-soft)}
+.callout.n{border-left-color:var(--faint);background:var(--sand)}
+.callout h4{margin:0 0 4px;font-size:15px}
+.callout p{margin:0;font-size:14px;color:var(--muted)}
+
+/* document text */
+.doc{font-family:var(--serif);font-size:16.5px;color:#2A251F;max-width:74ch}
+.doc h2{font-family:var(--sans);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--orange-d);margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.doc h3{font-family:var(--sans);font-size:16px;margin:20px 0 6px}
+.doc p{margin:0 0 .9em}
+.doc ul{margin:0 0 1em;padding-left:1.25em}
+.doc li{margin-bottom:.35em}
+.art{scroll-margin-top:70px}
+.art-n{font-weight:700;color:var(--ink)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 18px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.tbl th{background:var(--sand-2);font-weight:700;font-size:13px}
+.tbl tr:nth-child(even) td{background:var(--sand)}
+.tbl .r{text-align:right}
+
+/* accordion */
+.acc{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;background:#fff}
+.acc-h{padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.acc-h:hover{background:var(--sand)}
+.acc-h .chev{margin-left:auto;transition:transform .2s;color:var(--faint)}
+.acc.open .chev{transform:rotate(90deg)}
+.acc-b{display:none;padding:2px 16px 18px;border-top:1px solid var(--line-s)}
+.acc.open .acc-b{display:block}
+.acc .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-d);background:var(--orange-soft);padding:2px 8px;border-radius:6px}
+
+/* org chart */
+.org{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0}
+.org-node{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#fff;text-align:center;min-width:220px;max-width:360px}
+.org-node.top{background:var(--orange);color:#fff;border-color:var(--orange)}
+.org-node.pp{background:var(--sand-2)}
+.org-node .t{font-weight:700;font-size:15px}
+.org-node .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.org-node.top .s{color:rgba(255,255,255,.9)}
+.org-conn{width:2px;height:20px;background:var(--line)}
+.org-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.org-row .org-node{min-width:200px;flex:1 1 200px;max-width:260px}
+.badge-peri{display:block;font-size:12px;color:var(--green-d);font-weight:600;margin-top:6px}
+
+/* annuaire */
+.ann-tbl td[contenteditable],.fillable [contenteditable]{background:#fff;outline:none}
+[contenteditable]:focus{box-shadow:0 0 0 2px var(--orange-soft);border-radius:4px}
+.ann-tbl td.editable{background:var(--sand)}
+.hint{font-size:13px;color:var(--faint);margin-top:6px}
+
+/* scoring */
+.score-grid{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;max-width:620px;margin:10px 0}
+.score-grid label{font-size:14.5px}
+.score-grid .sub{font-size:12.5px;color:var(--faint)}
+.score-grid input[type=number]{width:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px;text-align:center;font-family:inherit}
+.score-grid input:focus{border-color:var(--orange);outline:none}
+.gauge{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--sand);display:flex;align-items:center;gap:22px;margin-top:8px;flex-wrap:wrap}
+.gauge .num{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1}
+.gauge .cls{font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.bar{flex:1 1 220px;height:12px;border-radius:999px;background:#EDE8DF;overflow:hidden;min-width:180px}
+.bar>span{display:block;height:100%;background:var(--orange);width:0;transition:width .4s}
+.classkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.classkey span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:#fff}
+
+/* models */
+.model-doc{border:1px solid var(--line);border-radius:12px;padding:30px 34px;background:#fff;max-width:820px;font-size:14.5px}
+.model-doc .mh{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--orange);padding-bottom:12px;margin-bottom:18px}
+.model-doc .mh img{width:48px;height:48px;object-fit:contain}
+.model-doc .mh .mt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-d);font-weight:700}
+.model-doc .mh .mn{font-family:var(--serif);font-size:19px;font-weight:700}
+.model-doc h4{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--orange-d);margin:18px 0 6px;border-bottom:1px solid var(--line-s);padding-bottom:4px}
+.fld{border-bottom:1px dotted #B9B0A2;min-height:1.3em;display:inline-block;min-width:160px;padding:1px 4px}
+.fline{border-bottom:1px dotted #B9B0A2;min-height:1.4em;padding:3px 2px;margin:3px 0}
+.model-switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.model-switch button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink);font-family:inherit}
+.model-switch button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.model{display:none}.model.on{display:block}
+.chk{display:inline-block;width:15px;height:15px;border:1.5px solid var(--muted);border-radius:3px;vertical-align:-2px;margin-right:7px}
+
+/* favicon modal */
+.modal{position:fixed;inset:0;background:rgba(32,28,24,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-card h3{font-size:19px;font-family:var(--serif)}
+.fav-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.fav-opt{border:2px solid var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:border-color .15s}
+.fav-opt:hover{border-color:var(--orange)}
+.fav-opt.sel{border-color:var(--orange);background:var(--orange-soft)}
+.fav-opt svg{width:72px;height:72px;display:block;margin:0 auto 8px}
+.fav-opt .fl{font-size:12px;font-weight:600;color:var(--muted)}
+.modal .close-row{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+
+/* search results */
+.sr-list{margin-top:10px}
+.sr-item{border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer}
+.sr-item:hover{border-color:var(--orange)}
+.sr-item .srt{font-weight:700;font-size:15px}
+.sr-item .srs{font-size:12px;color:var(--orange-d);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.sr-item .srx{font-size:13.5px;color:var(--muted);margin-top:3px}
+mark{background:#FBD9AE;color:inherit;padding:0 1px;border-radius:2px}
+
+/* footer */
+.foot{background:var(--ink);color:#CFC7BB;padding:26px 22px;text-align:center;font-size:13px}
+.foot b{color:#fff}
+.foot .fl{margin-top:4px;font-size:12px;color:#9A9080}
+
+.backtop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;border:0;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);display:none;z-index:50}
+.backtop.show{display:block}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;height:100vh;width:280px;z-index:80;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  .sidebar.open{transform:none}
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  .main{padding:24px 20px 80px;border:0}
+  .g2,.g3{grid-template-columns:1fr}
+  .head-app{font-size:21px}
+  .sec-h1{font-size:25px}
+  .nav-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:70;display:none}
+  .nav-backdrop.open{display:block}
+  .model-doc{padding:20px}
+}
+@media print{
+  .toolbar,.sidebar,.topband .head-right,.burger,.backtop,.nav-backdrop,.model-switch,.no-print{display:none!important}
+  .main{padding:0;border:0}
+  .section:not(.active){display:none}
+  body{background:#fff}
+  .model-doc{border:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER (mandatory block) ===== -->
+<header class="topband">
+  <div class="topband-inner">
+    <div class="logo-box"><img src="data:image/jpeg;base64,/9j/4Q/+RXhpZgAATU0AKgAAAAgABgESAAMAAAABAAEAAAEaAAUAAAABAAAAVgEbAAUAAAABAAAAXgEoAAMAAAABAAIAAAITAAMAAAABAAEAAIdpAAQAAAABAAAAZgAAAAAAAABIAAAAAQAAAEgAAAABAAeQAAAHAAAABDAyMjGRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAANqgAwAEAAAAAQAAAOakBgADAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Logo RHDP"></div>
+    <div class="head-titles">
+      <div class="head-ig">Inspection Générale</div>
+      <div class="head-sub">L'Inspecteur Général &nbsp;·&nbsp; Le Cabinet de l'IG</div>
+      <div class="head-app">Bibliothèque des Inspecteurs</div>
+    </div>
+    <div class="head-right"><span class="conf-tag">Confidentiel</span></div>
+  </div>
+</header>
+<div class="greenline"></div>
+
+<!-- ===== TOOLBAR ===== -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <div class="search-wrap">
+      <span class="search-ico">⌕</span>
+      <input id="search" type="search" placeholder="Rechercher un texte, un article, un modèle…" autocomplete="off">
+    </div>
+    <div class="spacer"></div>
+    <button class="tbtn no-print" id="btn-print"><span class="i">⎙</span><span class="lbl">Imprimer</span></button>
+    <button class="tbtn no-print" id="btn-fav"><span class="i">◧</span><span class="lbl">Favicon</span></button>
+    <button class="tbtn primary no-print" id="btn-install"><span class="i">⤓</span>Télécharger l'application</button>
+  </div>
+</div>
+
+<div class="nav-backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-group-t">Accueil</div>
+        <a data-sec="accueil" class="active"><span class="ni">◆</span>Tableau de bord</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-t">Cadre & légitimité</div>
+        <a data-sec="textes"><span class="ni">§</span>Textes fondateurs</a>
+        <a data-sec="organigramme"><span class="ni">⊞</span>Organigramme & annuaire</a>
+        <a data-sec="deonto"><span class="ni">⚖</span>Code de déontologie</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-t">Conduire la mission</div>
+        <a data-sec="referentiel"><span class="ni">☑</span>Référentiel de contrôle</a>
+        <a data-sec="modeles"><span class="ni">▤</span>Modèles à remplir</a>
+        <a data-sec="methode"><span class="ni">➜</span>Méthode & terrain</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-t">Repères</div>
+        <a data-sec="glossaire"><span class="ni">Aa</span>Glossaire</a>
+        <a data-sec="faq"><span class="ni">?</span>FAQ</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main" id="main">
+
+  <!-- SEARCH RESULTS -->
+  <section class="section" id="sec-recherche">
+    <div class="sec-kicker">Recherche</div>
+    <h1 class="sec-h1">Résultats</h1>
+    <p class="sec-lead" id="search-sum"></p>
+    <div class="sr-list" id="search-results"></div>
+  </section>
+
+  <!-- ACCUEIL -->
+  <section class="section active" id="sec-accueil">
+    <div class="sec-kicker">Tableau de bord</div>
+    <h1 class="sec-h1">Tout ce qu'il faut pour conduire une mission d'inspection</h1>
+    <p class="sec-lead">Une référence unique pour l'Inspecteur Général, les Inspecteurs Généraux Adjoints, les Inspecteurs et le Cabinet. Elle réunit les textes qui légitiment une mission, le référentiel de ce qui se vérifie sur le terrain, les modèles prêts à remplir et les règles de conduite.</p>
+
+    <div class="callout">
+      <h4>Les cinq règles d'or</h4>
+      <p>1. On n'agit que sur ordre de mission. 2. On établit des faits, sur pièces ; on ne juge pas, on ne sanctionne pas. 3. Toute personne mise en cause est entendue et peut répondre par écrit avant le rapport. 4. Ce qui est dit à l'Inspection reste à l'Inspection. 5. Le rapport va au Président du Parti, et à lui seul de décider des suites.</p>
+    </div>
+
+    <h3 style="margin-top:26px">Accès rapide</h3>
+    <div class="grid g3">
+      <div class="card link" data-go="textes"><span class="cnum">1</span><h3>Textes fondateurs</h3><p>Statuts, Règlement Intérieur du Parti, Règlement Intérieur de l'IG et la Décision qui crée l'Inspection.</p></div>
+      <div class="card link" data-go="organigramme"><span class="cnum">2</span><h3>Organigramme & annuaire</h3><p>Composition de l'IG, périmètre de chaque Adjoint, annuaire des inspecteurs.</p></div>
+      <div class="card link" data-go="referentiel"><span class="cnum">3</span><h3>Référentiel de contrôle</h3><p>Les 10 domaines, 100 points, ce qui transforme une visite en inspection.</p></div>
+      <div class="card link" data-go="modeles"><span class="cnum">4</span><h3>Modèles à remplir</h3><p>Ordre de mission, convocation, PV, grille, rapport, check-list.</p></div>
+      <div class="card link" data-go="deonto"><span class="cnum">5</span><h3>Code de déontologie</h3><p>Confidentialité, incompatibilités, conduite à tenir, interdictions.</p></div>
+      <div class="card link" data-go="methode"><span class="cnum">6</span><h3>Méthode & terrain</h3><p>Audience, preuves, contradictoire, situations difficiles, données.</p></div>
+    </div>
+
+    <hr class="rule">
+    <h3>Le parcours d'une mission en huit étapes</h3>
+    <table class="tbl">
+      <thead><tr><th>Étape</th><th>Qui</th><th>Délai (normal / accéléré)</th><th>Documents</th></tr></thead>
+      <tbody>
+        <tr><td>1. Saisine et enregistrement</td><td>Inspecteur Général, Cabinet</td><td>Dès réception</td><td>Courrier de saisine, registre des missions</td></tr>
+        <tr><td>2. Cadrage : qualification des faits et plan d'enquête</td><td>Inspecteur Général, chef de mission</td><td>3 j ouvrables / 2 j</td><td>Note de cadrage, matrice d'enquête, budget, déclarations de conflit d'intérêts</td></tr>
+        <tr><td>3. Ordre de mission et information de la structure</td><td>Inspecteur Général, Cabinet</td><td>Avant toute vérification</td><td>Ordre de mission, lettre d'information, convocations</td></tr>
+        <tr><td>4. Préparation de l'équipe</td><td>Chef de mission, Cabinet</td><td>La veille du terrain au plus tard</td><td>Check-list, kit, protocole des données</td></tr>
+        <tr><td>5. Vérifications et auditions</td><td>Binômes d'inspecteurs</td><td>12 j / 6 j</td><td>PV d'audition, grille, registre des griefs, bordereau des pièces</td></tr>
+        <tr><td>6. Analyse et délibération</td><td>Tous les inspecteurs, chef de mission</td><td>Compris dans l'étape 5</td><td>Qualification des faits, notation, projet de rapport</td></tr>
+        <tr><td>7. Contradictoire</td><td>Chef de mission, Cabinet</td><td>10 j / 3 j ouvrables</td><td>Extraits écrits, réponses des personnes mises en cause</td></tr>
+        <tr><td>8. Rapport et transmission</td><td>Chef de mission, Inspecteur Général</td><td>5 j / 4 j</td><td>Rapport, projets d'actes, annexes</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Délai total : 30 jours à compter du lancement, 15 jours en procédure accélérée, sauf délai fixé par l'autorité de saisine (article 18 du Règlement Intérieur de l'Inspection Générale). Après le rapport vient le suivi : chaque recommandation est inscrite au registre, avec un responsable et un délai ; le 3ᵉ Inspecteur Général Adjoint fait le point à 30 et à 90 jours.</p>
+  </section>
+
+  <!-- TEXTES FONDATEURS -->
+  <section class="section" id="sec-textes">
+    <div class="sec-kicker">Cadre & légitimité</div>
+    <h1 class="sec-h1">Textes fondateurs</h1>
+    <p class="sec-lead">Les textes à jour qui encadrent et légitiment toute mission. En cas de divergence, les Statuts et le Règlement Intérieur du Parti priment sur les textes internes de l'Inspection.</p>
+
+    <div class="callout">
+      <h4>La Décision qui crée l'Inspection Générale</h4>
+      <p>La Décision du Président du Parti portant organisation, attributions et fonctionnement de l'Inspection Générale est en cours d'adoption. C'est elle qui, une fois signée, fixera dans le détail l'organisation et les attributions de l'IG ; les modèles y renvoient et seront complétés dès sa signature. En attendant, la mission tire sa légitimité de l'article 26 des Statuts et des articles 23, 37 et 45 du Règlement Intérieur du Parti, précisés par le Règlement Intérieur de l'Inspection Générale (V2).</p>
+    </div>
+
+    <div class="acc open" data-k="statut26">
+      <div class="acc-h"><span class="tag">Statuts</span> Article 26 — Institution de l'Inspection Générale <span class="chev">›</span></div>
+      <div class="acc-b"><div class="doc">
+        <p>Il est institué, au sein du RHDP, une Inspection Générale placée sous l'autorité du Président du Parti.</p>
+        <p>L'Inspection Générale du Parti a pour mission d'assurer le suivi et l'évaluation des activités du Parti.</p>
+        <p>L'Inspecteur Général du Parti et les Inspecteurs du Parti sont nommés par le Président du Parti. Il met fin à leur fonction.</p>
+        <p>Les Inspecteurs du Parti ne peuvent occuper aucune autre fonction dans le Parti.</p>
+        <p>L'Inspection Générale est composée de : un (01) Inspecteur Général ; trois (03) Inspecteurs Généraux Adjoints ; des Inspecteurs.</p>
+        <p>Les Inspecteurs du Parti se réunissent sous la présidence de l'Inspecteur Général du Parti, qui coordonne les activités.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-k="ri2337">
+      <div class="acc-h"><span class="tag">R. Intérieur du Parti</span> Articles 23 & 37 — Mission, contrôle, rapports <span class="chev">›</span></div>
+      <div class="acc-b"><div class="doc">
+        <h3>Article 23 — Inspection</h3>
+        <p>23-1. L'Inspection est composée d'un Inspecteur Général et de plusieurs Inspecteurs, nommés par le Président du Parti parmi les personnes reconnues pour leur militantisme, leur connaissance du Parti, leur probité morale et intellectuelle et leurs actions en faveur du Parti. Il met fin à leurs fonctions.</p>
+        <p>23-2. L'Inspection du Parti a pour mission d'assurer le suivi et l'évaluation des activités du Parti. Elle est habilitée à contrôler toutes les instances et les structures du Parti. Les Inspecteurs ne peuvent occuper aucune autre fonction dans le Parti. Elle est composée d'un Inspecteur Général, de trois Inspecteurs Généraux Adjoints et d'Inspecteurs.</p>
+        <p>23-3. Les Inspecteurs se réunissent sous la présidence de l'Inspecteur Général, qui coordonne les activités.</p>
+        <p>23-4. En cas de décès, démission, révocation ou empêchement absolu d'un membre de l'Inspection, le Président du Parti pourvoit à son remplacement.</p>
+        <h3>Article 37 — Contrôle politique de l'Inspection</h3>
+        <p>37-1. Le contrôle des activités du Parti est assuré par l'Inspection du Parti. Les missions d'inspection et de contrôle font l'objet de rapports écrits adressés au Président du Parti.</p>
+        <p>37-2. Les motions et décisions de tous les organes du Parti sont soumises au contrôle des organes supérieurs ; copies en sont envoyées, dans les quinze jours, à l'organe immédiatement supérieur.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-k="ri4445">
+      <div class="acc-h"><span class="tag">R. Intérieur du Parti</span> Articles 44-4 & 45 — Comptes des organes décentralisés <span class="chev">›</span></div>
+      <div class="acc-b"><div class="doc">
+        <h3>Article 44-4 — Livres obligatoires</h3>
+        <p>Les services de l'administration financière tiennent obligatoirement, en double exemplaire : un livre-journal où sont consignées, au fur et à mesure, toutes les recettes et dépenses ; un livre de cotisation ; un inventaire général. Tout acte de dépense local est signé par le premier responsable et contresigné par le chargé des finances. Un exemplaire des pièces comptables est conservé au siège, l'autre adressé au Secrétaire Exécutif au plus tard le 5 de chaque mois.</p>
+        <h3>Article 45 — Contrôle des comptes par le Président du Parti</h3>
+        <p>Le contrôle du Président du Parti sur les comptes des organes décentralisés s'effectue par : un compte-rendu financier annuel de chaque organe adressé au Secrétaire Exécutif ; des missions d'inspection et de contrôle.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-k="ri471">
+      <div class="acc-h"><span class="tag">R. Intérieur du Parti</span> Article 47-1 — Pouvoir disciplinaire <span class="chev">›</span></div>
+      <div class="acc-b"><div class="doc">
+        <p>Le Secrétaire de Section, le Secrétaire de Zone, le Secrétaire Départemental, le Délégué Extérieur-Pays ou le Coordonnateur Principal est habilité à prononcer l'avertissement et le blâme. L'exclusion définitive est prononcée par le Congrès. Toutes les autres sanctions sont prononcées par le Conseil de Discipline, sous l'autorité du Président du Parti.</p>
+        <p>La suspension avec ou sans déchéance de fonction et l'exclusion temporaire sont prononcées par le Conseil de Discipline, saisi par le Secrétariat Exécutif du Parti.</p>
+        <p class="hint" style="font-family:var(--sans)">À retenir : l'Inspection ne sanctionne pas. Lorsqu'un manquement susceptible de sanction est constaté, le rapport est adressé au Président du Parti, avec copie au Secrétaire Exécutif aux fins de saisine du Conseil de Discipline, accompagné des pièces et des réponses recueillies.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-k="riig">
+      <div class="acc-h"><span class="tag">R. Intérieur de l'IG (V2)</span> Règlement Intérieur de l'Inspection Générale <span class="chev">›</span></div>
+      <div class="acc-b"><div class="doc">
+        <p style="font-style:italic;color:var(--muted)">En application de l'article 26 des Statuts et des articles 23, 37 et 45 du Règlement Intérieur du Parti, et du projet de Décision du Président du Parti portant organisation de l'Inspection Générale. Version de travail alignée sur ce projet ; elle sera ajustée sur la version signée.</p>
+
+        <h2>Titre I — Nature, missions et limites</h2>
+        <p><span class="art-n">Article 1 — Nature.</span> Organe permanent de contrôle interne, d'audit, d'alerte, de recommandation et d'aide à la décision, placé sous l'autorité du Président du Parti. Elle constate, vérifie, évalue, documente et recommande.</p>
+        <p><span class="art-n">Article 2 — Missions.</span> Vérifier la conformité du fonctionnement aux Statuts, au Règlement Intérieur et aux décisions ; veiller au respect des valeurs et obligations militantes ; évaluer périodiquement la performance réelle des structures ; conduire des audits ciblés ou périodiques, y compris sur la tenue des comptes des organes décentralisés (art. 45 RI) ; produire rapports, notes d'alerte et recommandations, et suivre leur exécution.</p>
+        <p><span class="art-n">Article 3 — Limites.</span> Elle ne se substitue à aucun organe, ne prononce aucune sanction, n'exerce aucun pouvoir de décision sur les structures contrôlées, ne s'immisce pas dans leur gestion quotidienne et n'exerce aucune fonction de représentation politique.</p>
+        <p><span class="art-n">Article 4 — Critères d'évaluation.</span> Sur pièces, notamment : animation et mobilisation ; sessions de formation et militants formés ; tenue des réunions statutaires avec PV ; composition effective des bureaux ; place des femmes et des jeunes ; tenue des livres financiers et reversement des cotisations au compte central (art. 41-5 et 44-4 RI).</p>
+
+        <h2>Titre II — Composition et organisation</h2>
+        <p><span class="art-n">Article 5 — Composition.</span> Un Inspecteur Général, trois Inspecteurs Généraux Adjoints et des Inspecteurs, nommés par le Président du Parti.</p>
+        <p><span class="art-n">Article 6 — Incompatibilités.</span> Les Inspecteurs ne peuvent occuper aucune autre fonction dans le Parti (art. 26 des Statuts).</p>
+        <p><span class="art-n">Article 7 — L'Inspecteur Général.</span> Préside l'organe ; arrête les programmes de mission ; signe les ordres de mission, rapports et notes d'alerte ; réattribue tout dossier en cas de déport ; rend compte au Président du Parti et répond du budget.</p>
+        <p><span class="art-n">Article 8 — Les Inspecteurs Généraux Adjoints.</span> 1ᵉʳ IGA : opérations d'inspection et supervision des missions de terrain. 2ᵉ IGA : audits et contrôle des comptes des organes décentralisés. 3ᵉ IGA : éthique, suivi des recommandations, relations avec le Conseil de Discipline et le Conseil des Sages et de Médiation.</p>
+        <p><span class="art-n">Article 9 — Les Inspecteurs.</span> Conduisent les missions sur ordre de mission, sous la supervision de l'Adjoint compétent, et rendent compte au chef de mission puis à l'Inspecteur Général.</p>
+        <p><span class="art-n">Article 10 — Le Cabinet.</span> Secrétariat, préparation logistique et documentaire, rédaction des PV, tenue des registres, archivage, budget. Les membres du Cabinet ne conduisent pas d'enquête et sont tenus à la même confidentialité.</p>
+        <p><span class="art-n">Article 11 — Conflits d'intérêts et déport.</span> Aucun membre ne peut intervenir sur un dossier impliquant sa responsabilité, sa structure d'origine, une structure dont il a été membre au cours des trois dernières années, ou des intérêts susceptibles d'affecter sa neutralité. Déclaration signée avant chaque mission ; déport et réattribution en cas de conflit réel ou apparent.</p>
+
+        <h2>Titre III — Réunions</h2>
+        <p><span class="art-n">Article 12.</span> Plénière mensuelle ; coordination hebdomadaire (IG, IGA, Cabinet) ; réunions de mission et extraordinaires selon les besoins.</p>
+        <p><span class="art-n">Article 13.</span> Plénières convoquées au moins 3 jours ouvrables à l'avance ; quorum de la moitié des membres ; à défaut, report de 5 jours et tenue quel que soit le nombre de présents ; PV établi par le Cabinet, approuvé sous 5 jours ouvrables.</p>
+
+        <h2>Titre IV — Saisine et conduite des missions</h2>
+        <p><span class="art-n">Article 14 — Saisine.</span> Sur saisine du Président du Parti ; sur demande du Président du Directoire ou du Secrétaire Exécutif (qui en informent le Président) ; dans le cadre du programme annuel validé ; d'office sur des faits graves et vérifiables (information sans délai du Président). Les signalements écrits et signés sont enregistrés et examinés ; aucune suite à une dénonciation anonyme ni à une rumeur. Toute mission est inscrite au registre dès la signature de l'ordre de mission.</p>
+        <p><span class="art-n">Article 15 — Information de la structure.</span> Information écrite avant le début des vérifications : objet, durée, documents à tenir à disposition.</p>
+        <p><span class="art-n">Article 16 — Obligation de coopération.</span> Communication de tout document utile (PV, registres de militants, livres de l'art. 44-4) et réponse aux convocations. Tout refus ou obstruction est consigné au rapport.</p>
+        <p><span class="art-n">Article 17 — Méthode.</span> Qualification des faits ou constats, vérification contradictoire, analyse, recommandations, transmission. Principes : contradictoire, confidentialité, impartialité, proportionnalité, traçabilité.</p>
+        <p><span class="art-n">Article 18 — Délais.</span> Cadrage 3 j / 2 j ; vérifications et auditions 12 j / 6 j ; droit de réponse 10 j / 3 j ouvrables ; rédaction et transmission 5 j / 4 j ; total 30 j / 15 j. Procédure accélérée décidée par l'IG en cas d'urgence ; prorogation une seule fois, sur décision motivée portée à la connaissance de l'autorité de saisine.</p>
+        <p><span class="art-n">Article 19 — Contradictoire.</span> Toute personne mise en cause reçoit par écrit les constats qui la concernent et peut y répondre, par écrit ou en audition, dans le délai prévu. Ses réponses sont annexées au rapport.</p>
+
+        <h2>Titre V — Protection des militants qui signalent</h2>
+        <p><span class="art-n">Article 20.</span> L'identité d'un signalant de bonne foi est protégée et n'apparaît au rapport qu'avec son accord. Toute représaille est signalée au Président du Parti et au Secrétaire Exécutif aux fins de saisine du Conseil de Discipline. Accusé de réception au signalant sous 15 jours ouvrables.</p>
+
+        <h2>Titre VI — Rapports, recommandations et suites</h2>
+        <p><span class="art-n">Article 21 — Rapports.</span> Rapports de mission, d'audit, notes d'alerte, rapports d'évaluation territoriale, recommandations, rapport annuel de synthèse ; tous adressés au Président du Parti (art. 37-1 RI).</p>
+        <p><span class="art-n">Article 22 — Suivi des recommandations.</span> Chaque recommandation est numérotée, datée, assortie d'un responsable et d'un délai, et inscrite au registre tenu par le Cabinet. Le 3ᵉ IGA en suit l'exécution.</p>
+        <p><span class="art-n">Article 23 — Articulation avec les autres organes.</span> Manquement susceptible de sanction : rapport au Président, copie au Secrétaire Exécutif aux fins de saisine du Conseil de Discipline (art. 47-1 RI). Situation relevant du dialogue : information du Président aux fins de saisine du Conseil des Sages et de Médiation. Médiation en cours : information mutuelle ; elle ne fait pas obstacle aux vérifications.</p>
+        <p><span class="art-n">Article 24 — Relations avec le Secrétariat Exécutif.</span> L'Inspection peut demander tout document nécessaire, notamment les pièces comptables des organes décentralisés (art. 44-4 et 45 RI).</p>
+
+        <h2>Titres VII à IX — Obligations, moyens, dispositions finales</h2>
+        <p><span class="art-n">Articles 25 à 27.</span> Loyauté, probité, confidentialité, impartialité, diligence ; refus de tout cadeau ou avantage ; abstention de toute déclaration publique. Retrait conservatoire des dossiers en cas de manquement ; le Président du Parti est seul compétent pour mettre fin aux fonctions.</p>
+        <p><span class="art-n">Articles 28 & 29 — Moyens.</span> Budget annuel inscrit au budget du Parti ; budget estimatif par mission ; rapport financier annuel. Le Cabinet tient le registre des missions, le registre des recommandations, le registre des signalements et les archives numériques ; accès limité aux personnes habilitées.</p>
+        <p><span class="art-n">Article 30 — Adoption et révision.</span> Adopté par l'Inspecteur Général, en vigueur après validation par le Président du Parti. Remplace la version du 28 mai 2026.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-k="organes">
+      <div class="acc-h"><span class="tag">Statuts</span> Organes du Parti qui peuvent être contrôlés <span class="chev">›</span></div>
+      <div class="acc-b"><div class="doc">
+        <p>L'Inspection est habilitée à contrôler toutes les instances et structures du Parti. Repères utiles sur l'organisation décentralisée et la périodicité des réunions, pour cadrer une mission :</p>
+        <table class="tbl" style="font-family:var(--sans)">
+          <thead><tr><th>Structure</th><th>Composition</th><th>Réunion statutaire</th></tr></thead>
+          <tbody>
+            <tr><td>Comité de Base</td><td>25 militants d'un même sous-secteur</td><td>Au moins 2 fois par mois</td></tr>
+            <tr><td>Section</td><td>Au moins 10 Comités de Base</td><td>Au moins 1 fois par mois</td></tr>
+            <tr><td>Zone</td><td>Plusieurs Sections (quartier, commune, sous-préfecture)</td><td>Au moins tous les 2 mois</td></tr>
+            <tr><td>Département Politique</td><td>Zones du ressort (Secrétariat Départemental)</td><td>Au moins tous les 2 mois</td></tr>
+            <tr><td>Coordination Régionale</td><td>Départements Politiques du ressort</td><td>Au moins tous les 3 mois</td></tr>
+            <tr><td>Délégation Extérieure-Pays</td><td>Zones, Sections, Comités de Base à l'étranger</td><td>Au moins par semestre</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="font-family:var(--sans)">Organes centraux : Congrès, Convention Nationale, Président du Parti, Bureau Politique, Conseil Politique, Directoire, Secrétariat Exécutif. Autres organes : Conseil des Sages et de Médiation, Inspection Générale, Conseil de Discipline, Conseil de l'Ordre, Commissaires aux Comptes.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ORGANIGRAMME & ANNUAIRE -->
+  <section class="section" id="sec-organigramme">
+    <div class="sec-kicker">Cadre & légitimité</div>
+    <h1 class="sec-h1">Organigramme & annuaire des inspecteurs</h1>
+    <p class="sec-lead">La composition de l'Inspection Générale et le périmètre de chacun. L'annuaire ci-dessous se complète directement sur votre appareil, sans connexion.</p>
+
+    <div class="org">
+      <div class="org-node pp"><div class="t">Président du Parti</div><div class="s">S.E.M. Alassane OUATTARA — autorité de l'Inspection, destinataire des rapports</div></div>
+      <div class="org-conn"></div>
+      <div class="org-node top"><div class="t">Inspecteur Général</div><div class="s">M. Alain-Richard DONWAHI — arrête le programme, signe les ordres de mission, les convocations et les rapports</div></div>
+      <div class="org-conn"></div>
+      <div class="org-row">
+        <div class="org-node"><div class="t">1ᵉʳ Inspecteur Général Adjoint</div><span class="badge-peri">Opérations & supervision des missions de terrain</span></div>
+        <div class="org-node"><div class="t">2ᵉ Inspecteur Général Adjoint</div><span class="badge-peri">Audits & contrôle des comptes des organes décentralisés</span></div>
+        <div class="org-node"><div class="t">3ᵉ Inspecteur Général Adjoint</div><span class="badge-peri">Éthique, suivi des recommandations, relations Discipline / Sages</span></div>
+      </div>
+      <div class="org-conn"></div>
+      <div class="org-row">
+        <div class="org-node"><div class="t">Inspecteurs</div><div class="s">Conduisent les missions en binôme : l'un conduit l'audience, l'autre rédige le PV ; ils qualifient les faits et cosignent le rapport.</div></div>
+        <div class="org-node"><div class="t">Cabinet de l'Inspecteur Général</div><div class="s">Courriers, convocations, logistique, budget, registres, archives, outils numériques. Ne conduit aucune enquête.</div></div>
+      </div>
+    </div>
+
+    <div class="callout n"><h4>Rôles en mission</h4><p>Chef de mission : dirige l'équipe sur le terrain, répartit les audiences, conduit la délibération, coordonne la rédaction. Inspecteur conducteur : pose les questions, recueille les pièces. Inspecteur rédacteur : établit le procès-verbal, cote les pièces, tient le registre des griefs et le bordereau.</p></div>
+
+    <hr class="rule">
+    <h3>Annuaire des inspecteurs</h3>
+    <p class="hint">Renseignez les noms, contacts et périmètres. Les données restent sur cet appareil. Utilisez « Enregistrer » pour les conserver.</p>
+    <table class="tbl ann-tbl" id="annuaire">
+      <thead><tr><th style="width:26%">Fonction</th><th style="width:26%">Nom et Prénoms</th><th style="width:20%">Contact</th><th>Périmètre / ressort</th></tr></thead>
+      <tbody>
+        <tr><td>Inspecteur Général</td><td class="editable" contenteditable>M. Alain-Richard DONWAHI</td><td class="editable" contenteditable></td><td class="editable" contenteditable>Direction de l'Inspection, programme, signatures</td></tr>
+        <tr><td>1ᵉʳ Inspecteur Général Adjoint</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable>Opérations et supervision du terrain</td></tr>
+        <tr><td>2ᵉ Inspecteur Général Adjoint</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable>Audits et comptes des organes décentralisés</td></tr>
+        <tr><td>3ᵉ Inspecteur Général Adjoint</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable>Éthique, suivi des recommandations, relations Discipline / Sages</td></tr>
+        <tr><td>Inspecteur</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable></td></tr>
+        <tr><td>Inspecteur</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable></td></tr>
+        <tr><td>Inspecteur</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable></td></tr>
+        <tr><td>Inspecteur</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable></td></tr>
+        <tr><td>Cabinet de l'IG</td><td class="editable" contenteditable></td><td class="editable" contenteditable></td><td class="editable" contenteditable>Secrétariat, logistique, registres, archives</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;gap:10px;flex-wrap:wrap" class="no-print">
+      <button class="tbtn primary" id="ann-save">Enregistrer l'annuaire</button>
+      <button class="tbtn" id="ann-add">Ajouter une ligne</button>
+      <button class="tbtn" id="ann-clear">Réinitialiser</button>
+    </div>
+  </section>
+
+  <!-- DEONTOLOGIE -->
+  <section class="section" id="sec-deonto">
+    <div class="sec-kicker">Cadre & légitimité</div>
+    <h1 class="sec-h1">Code de déontologie</h1>
+    <p class="sec-lead">Charte d'éthique et de déontologie de l'Inspecteur du RHDP (V2). Dans un corps de contrôle, elle a la même force que les procédures. Chaque membre la signe à sa prise de fonction.</p>
+
+    <div class="callout"><h4>Ce qui est strictement interdit en mission</h4><p>Donner son avis ou annoncer un constat ; promettre, conseiller, arbitrer ou réconcilier ; rapporter ce qu'un autre a dit ou révéler l'identité d'un plaignant ; photographier ou enregistrer une personne sans accord écrit ; accepter un cadeau, un repas, une somme ou un transport d'une personne entendue ; remettre une copie du procès-verbal à la personne entendue ; évoquer un dossier sur les réseaux sociaux ou avec un tiers, y compris sa famille.</p></div>
+
+    <div class="doc">
+      <p style="font-style:italic;color:var(--muted)">Valeurs fondatrices de la famille houphouëtiste : Paix, Union, Discipline, Travail.</p>
+
+      <h2>Article 1 — Objet</h2>
+      <p>La Charte définit les principes, valeurs, devoirs et règles de conduite qui s'imposent à tout membre de l'Inspection Générale — Inspecteur Général, Inspecteurs Généraux Adjoints, Inspecteurs et membres du Cabinet. Elle s'applique pendant toute la durée des fonctions et, pour le devoir de réserve et de confidentialité, au-delà de leur cessation.</p>
+
+      <h2>Article 2 — Valeurs fondamentales</h2>
+      <ul>
+        <li><b>Loyauté</b> : fidélité au Parti, à ses Statuts, à son Règlement Intérieur, à sa ligne et à la personne du Président du Parti.</li>
+        <li><b>Intégrité</b> : refus de la corruption, du favoritisme et de tout conflit d'intérêts.</li>
+        <li><b>Neutralité et impartialité</b> : objectivité ; aucun règlement de comptes personnel, familial, régional ou clanique.</li>
+        <li><b>Discrétion et confidentialité</b> : silence absolu sur les informations, documents, auditions et rapports.</li>
+        <li><b>Courage</b> : dire la vérité au Président du Parti et au Directoire, même difficile.</li>
+        <li><b>Exemplarité</b> : comportement irréprochable, dans la vie publique comme privée.</li>
+        <li><b>Compétence et diligence</b> : exercice professionnel, formation continue, rigueur factuelle.</li>
+      </ul>
+
+      <h2>Article 3 — Incompatibilités et conflits d'intérêts</h2>
+      <p>3.1. L'Inspecteur ne peut occuper aucune autre fonction au sein du Parti pendant son mandat (Secrétariat Exécutif, Trésorerie, Coordination Régionale, Conseil de Discipline, Conseil de l'Ordre, Comité des Sages et de Médiation, etc.).</p>
+      <p>3.2. Il déclare par écrit, dès sa prise de fonction puis chaque année, ses intérêts économiques, ses mandats extérieurs et toute situation susceptible de générer un conflit.</p>
+      <p>3.3. Il signale immédiatement tout lien familial, d'affaires, d'alliance ou d'amitié avec une personne ou une structure inspectée, et se déporte d'office, ainsi que de tout dossier touchant sa structure d'origine ou une structure dont il a été membre au cours des trois dernières années. Avant chaque mission, il signe une déclaration d'absence de conflit d'intérêts.</p>
+      <p>3.4. Il s'interdit de solliciter ou d'accepter tout don, cadeau, avantage, somme, promesse de promotion, hospitalité ou voyage de nature à influencer son jugement.</p>
+      <p>3.5. Il s'interdit toute activité lucrative le plaçant en dépendance vis-à-vis d'une personne ou structure soumise au contrôle de l'IG.</p>
+
+      <h2>Article 4 — Règles de conduite en mission</h2>
+      <ul>
+        <li><b>Mandat</b> : il n'agit que sur ordre de mission signé par l'Inspecteur Général.</li>
+        <li><b>Respect</b> : courtoisie envers les responsables et militants, même en cas de faute ; aucun propos humiliant ou méprisant.</li>
+        <li><b>Preuves</b> : chaque constat repose sur des pièces, des témoignages vérifiés et des faits objectifs, jamais sur la rumeur ou une dénonciation anonyme.</li>
+        <li><b>Non-ingérence</b> : il contrôle, il n'administre pas ; aucune instruction de gestion, aucune substitution à l'autorité locale.</li>
+        <li><b>Restitution</b> : aucune communication publique des conclusions sans accord écrit du Président du Parti ; les restitutions à chaud portent sur la procédure, jamais sur les conclusions.</li>
+        <li><b>Tenue</b> : sobre, décente, conforme à l'image du Parti.</li>
+        <li><b>Équipe</b> : aucune mission individuelle ; décisions collégiales sous la responsabilité du chef de mission.</li>
+      </ul>
+
+      <h2>Article 5 — Devoir de réserve et confidentialité</h2>
+      <p>Aucun commentaire public sur les affaires du Parti ni sur les missions. Aucun usage des réseaux sociaux pour évoquer, même indirectement, un dossier, une personne auditionnée ou une structure. Aucun document de mission conservé à domicile au-delà du nécessaire ; tout est remis au Cabinet au retour. L'obligation de réserve demeure après la cessation des fonctions, sans limitation de durée. Une mission ne se discute jamais avec un tiers, y compris la famille.</p>
+
+      <h2>Article 6 — Devoirs envers les structures et militants contrôlés</h2>
+      <p>Informer la structure de l'objet et du périmètre, dans la limite de l'ordre de mission ; respecter le contradictoire ; garantir la sécurité des témoins et ne jamais révéler leur identité ; assurer la protection des données personnelles des militants.</p>
+
+      <h2>Article 7 — Conséquences des manquements</h2>
+      <p>Retrait conservatoire des dossiers par l'Inspecteur Général, qui en informe le Président du Parti ; information du Secrétaire Exécutif aux fins de saisine du Conseil de Discipline (art. 47-1 RI) ; fin des fonctions prononcée par le Président du Parti, seul compétent ; le cas échéant, transmission aux autorités judiciaires si les faits sont susceptibles de qualification pénale.</p>
+
+      <h2>Article 8 — Adjoints et Cabinet</h2>
+      <p>Les obligations s'appliquent intégralement aux trois Inspecteurs Généraux Adjoints et aux membres du Cabinet (assistants, archivistes, agents de liaison), dans la limite de leurs attributions.</p>
+
+      <h2>Article 9 — Entrée en vigueur et révision</h2>
+      <p>En vigueur à la signature par chaque membre, lors de la prise de fonction. Révisable par l'Inspecteur Général, après consultation des Adjoints, sous réserve de validation par le Président du Parti ; toute révision donne lieu à une nouvelle signature.</p>
+
+      <h2>Article 10 — Engagement solennel</h2>
+      <p>Chaque membre s'engage sur l'honneur à servir le RHDP avec loyauté, intégrité et discipline ; à exercer ses fonctions avec neutralité, courage et exemplarité ; à respecter le secret professionnel et le devoir de réserve, pendant et après ses fonctions ; à accepter les conséquences disciplinaires de tout manquement. Mention manuscrite obligatoire : « Lu et approuvé, je m'engage. »</p>
+    </div>
+  </section>
+
+  <!-- REFERENTIEL -->
+  <section class="section" id="sec-referentiel">
+    <div class="sec-kicker">Conduire la mission</div>
+    <h1 class="sec-h1">Référentiel de contrôle</h1>
+    <p class="sec-lead">Ce qui se vérifie réellement sur le terrain. La grille note le fonctionnement de la structure sur 100 points, répartis en dix domaines de dix points. C'est le document qui transforme une visite en inspection.</p>
+
+    <div class="callout n"><h4>Échelle de notation</h4><p>0 = absent · 2 = insuffisant · 5 = partiel · 8 = conforme · 10 = exemplaire. Pour une vérification de faits signalés, chaque grief est d'abord qualifié (établi, partiellement établi, non établi, contredit) ; les domaines hors champ sont marqués comme tels et le total ramené sur 100. Pour chaque obligation, on compare l'attendu et le réalisé : une structure qui devait tenir dix réunions et en a tenu cinq atteint 50 %.</p></div>
+
+    <div id="ref-domaines"></div>
+
+    <hr class="rule">
+    <h3>Calculateur de notation</h3>
+    <p class="hint">Saisissez la note de chaque domaine (0 à 10). Le total et la classification s'actualisent automatiquement.</p>
+    <div class="score-grid" id="score-grid"></div>
+    <div class="gauge">
+      <div><div class="num" id="score-num">0</div><div class="hint">sur 100</div></div>
+      <div class="bar"><span id="score-bar"></span></div>
+      <div class="cls" id="score-cls">—</div>
+    </div>
+    <div class="classkey">
+      <span><b>A</b> — Exemplaire (90–100)</span>
+      <span><b>B</b> — Conforme (75–89)</span>
+      <span><b>C</b> — À consolider (50–74)</span>
+      <span><b>D</b> — Défaillant (30–49)</span>
+      <span><b>E</b> — Critique (0–29)</span>
+    </div>
+    <p class="hint">C : plan de redressement sous 90 jours. D : mission de redressement urgente sous 30 jours. E : orientation vers le Conseil de Discipline par le Secrétariat Exécutif (art. 47-1 RI) et réorganisation recommandée.</p>
+  </section>
+
+  <!-- MODELES -->
+  <section class="section" id="sec-modeles">
+    <div class="sec-kicker">Conduire la mission</div>
+    <h1 class="sec-h1">Modèles prêts à remplir</h1>
+    <p class="sec-lead">Un inspecteur ne réinvente pas la forme à chaque fois. Choisissez un modèle, complétez-le à l'écran puis imprimez-le ou enregistrez-le en PDF. Tous portent l'entête de l'Inspection Générale.</p>
+
+    <div class="model-switch no-print">
+      <button data-m="om" class="on">Ordre de mission</button>
+      <button data-m="lc">Lettre de convocation</button>
+      <button data-m="pv">PV d'audition</button>
+      <button data-m="gi">Grille d'inspection</button>
+      <button data-m="rap">Rapport d'inspection</button>
+      <button data-m="cl">Check-list de déploiement</button>
+    </div>
+    <div style="margin-bottom:16px" class="no-print"><button class="tbtn primary" id="btn-print-model">⎙ Imprimer / Exporter en PDF le modèle affiché</button></div>
+    <div id="models-host"></div>
+  </section>
+
+  <!-- METHODE -->
+  <section class="section" id="sec-methode">
+    <div class="sec-kicker">Conduire la mission</div>
+    <h1 class="sec-h1">Méthode & terrain</h1>
+    <p class="sec-lead">Du kit de mission à la transmission du rapport : conduire une audience, établir la valeur des preuves, qualifier les faits, respecter le contradictoire et réagir aux situations difficiles.</p>
+
+    <div class="acc open"><div class="acc-h"><span class="tag">Audience</span> Conduire une audience <span class="chev">›</span></div><div class="acc-b"><div class="doc">
+      <p>Toute audience est individuelle et se tient à deux : le conducteur pose les questions et tient le fil ; le rédacteur établit le procès-verbal, note les pièces remises et veille au temps. Aucun inspecteur n'entend seul. Une audience dure une heure au plus, suivie de quinze minutes pour finaliser le PV.</p>
+      <h3>Déroulé type</h3>
+      <ul>
+        <li>0–5 min : accueil, vérification de l'identité, signature de la liste de présence.</li>
+        <li>5–10 min : présentation de la mission, lecture des droits, accord écrit si l'audience est enregistrée.</li>
+        <li>10–45 min : questions ouvertes puis précises, demande et cotation des pièces.</li>
+        <li>45–55 min : lecture intégrale du PV, rectifications, mention manuscrite, signatures.</li>
+        <li>55–60 min : clôture et remerciements.</li>
+      </ul>
+      <h3>Poser les bonnes questions</h3>
+      <p>Commencer large (« Comment fonctionne la structure aujourd'hui ? »), puis préciser : qui, quoi, quand, où, combien, devant qui. Demander la preuve (« Avez-vous un document, un message, un témoin ? »). Reformuler pour vérifier. Une question à la fois ; laisser les silences ; ne pas suggérer la réponse.</p>
+      <h3>Le procès-verbal</h3>
+      <p>Seul le procès-verbal signé fait foi. Des faits, des dates, des lieux, des montants ; aucune appréciation de l'inspecteur. Les mots exacts de la personne, entre guillemets, quand ils sont déterminants. Les tiers ne sont cités que si nécessaire. Les ratures sont approuvées en marge ; le PV est clos et signé le jour même ; un refus de signer est mentionné avec son motif.</p>
+    </div></div></div>
+
+    <div class="acc"><div class="acc-h"><span class="tag">Preuves</span> Valeur des preuves & qualification des faits <span class="chev">›</span></div><div class="acc-b"><div class="doc">
+      <table class="tbl" style="font-family:var(--sans)">
+        <thead><tr><th>Force</th><th>Type de preuve</th></tr></thead>
+        <tbody>
+          <tr><td><b>Forte</b></td><td>Document original : PV signé, registre, livre de caisse, décision, relevé bancaire.</td></tr>
+          <tr><td><b>Bonne</b></td><td>Copie d'un document, message écrit daté, plusieurs témoignages concordants et indépendants.</td></tr>
+          <tr><td><b>Faible</b></td><td>Témoignage isolé, déclaration de la personne intéressée sans pièce.</td></tr>
+          <tr><td><b>Nulle</b></td><td>Rumeur, dénonciation anonyme, « tout le monde le sait ».</td></tr>
+        </tbody>
+      </table>
+      <h3>Qualifier chaque fait</h3>
+      <ul>
+        <li><b>Établi</b> : prouvé par au moins une preuve forte ou plusieurs preuves bonnes et concordantes.</li>
+        <li><b>Partiellement établi</b> : une partie est prouvée, le reste ne l'est pas.</li>
+        <li><b>Non établi</b> : aucune preuve suffisante ; cela ne veut pas dire que le fait est faux.</li>
+        <li><b>Contredit</b> : les pièces ou témoignages concordants montrent le contraire.</li>
+      </ul>
+      <p>Le registre des griefs reprend chaque plainte (date, auteur, objet, éléments, qualification, suite) ; il est ouvert avant le terrain et clos avec le rapport. Le bordereau des pièces liste chaque pièce demandée, reçue, non reçue ou refusée ; un refus de communication est un constat consigné au rapport (art. 16 RI de l'IG).</p>
+    </div></div></div>
+
+    <div class="acc"><div class="acc-h"><span class="tag">Contradictoire</span> Contradictoire, rapport et suites <span class="chev">›</span></div><div class="acc-b"><div class="doc">
+      <p>Chaque personne visée par un constat défavorable reçoit par écrit l'extrait du projet de rapport qui la concerne et dispose de 10 jours pour répondre (3 jours ouvrables en procédure accélérée). Sa réponse est annexée au rapport et résumée dans le domaine concerné ; une absence de réponse est mentionnée. Aucun constat défavorable ne figure au rapport sans que la personne ait pu y répondre.</p>
+      <h3>Qui décide des suites</h3>
+      <table class="tbl" style="font-family:var(--sans)">
+        <thead><tr><th>Situation constatée</th><th>Ce que fait l'Inspection</th></tr></thead>
+        <tbody>
+          <tr><td>Dysfonctionnement corrigible</td><td>Recommande des mesures correctives avec responsable et délai ; les suit au registre.</td></tr>
+          <tr><td>Conflit relevant du dialogue</td><td>Le signale au Président du Parti, aux fins de saisine du Conseil des Sages et de Médiation.</td></tr>
+          <tr><td>Manquement susceptible de sanction</td><td>Adresse le rapport au Président du Parti, copie au Secrétaire Exécutif, aux fins de saisine du Conseil de Discipline (art. 47-1 RI).</td></tr>
+          <tr><td>Structure exemplaire</td><td>Propose une lettre de félicitations ou une distinction.</td></tr>
+        </tbody>
+      </table>
+      <p>Le rapport est remis sous pli fermé, mention « CONFIDENTIEL – PERSONNEL », au Président du Parti, seul destinataire. Aucune diffusion, totale ou partielle, sans son accord écrit.</p>
+    </div></div></div>
+
+    <div class="acc"><div class="acc-h"><span class="tag">Réflexes</span> Situations difficiles <span class="chev">›</span></div><div class="acc-b"><div class="doc">
+      <table class="tbl" style="font-family:var(--sans)">
+        <thead><tr><th>Situation</th><th>Réflexe</th></tr></thead>
+        <tbody>
+          <tr><td>Une personne convoquée ne vient pas</td><td>Relancer, proposer un report de 7 jours au plus. Sans réponse, consigner la carence au rapport.</td></tr>
+          <tr><td>Refus de remettre une pièce</td><td>Demander par écrit, noter la date et le refus au bordereau. Le refus devient un constat.</td></tr>
+          <tr><td>Obstruction, pression ou menace</td><td>Suspendre l'audience, prévenir le chef de mission et l'Inspecteur Général, consigner par écrit.</td></tr>
+          <tr><td>Conflit d'intérêts en cours de mission</td><td>Se retirer du dossier, prévenir l'Inspecteur Général qui réattribue ; le consigner.</td></tr>
+          <tr><td>Fait financier ou disciplinaire hors champ</td><td>Ne pas l'instruire ; note de signalement séparée à l'Inspecteur Général.</td></tr>
+          <tr><td>On vous offre un cadeau, de l'argent, un repas</td><td>Refuser poliment, le signaler au chef de mission.</td></tr>
+          <tr><td>Demande de copie du PV</td><td>Refuser : le PV ne quitte pas le dossier. La personne peut ajouter des observations écrites.</td></tr>
+          <tr><td>Dénonciation anonyme</td><td>Aucune suite. Seuls les signalements écrits et signés sont examinés.</td></tr>
+          <tr><td>Deux inspecteurs en désaccord</td><td>Consigner les deux positions ; l'Inspecteur Général arbitre.</td></tr>
+        </tbody>
+      </table>
+    </div></div></div>
+
+    <div class="acc"><div class="acc-h"><span class="tag">Données</span> Confidentialité et protection des données <span class="chev">›</span></div><div class="acc-b"><div class="doc">
+      <ul>
+        <li>Aucune donnée nominative sur WhatsApp ni sur un réseau social : le groupe de mission sert à la logistique, pas au fond des dossiers.</li>
+        <li>Aucune photo pendant les audiences. Les photos des lieux et des pièces sont datées et prises avec le téléphone de l'Inspection.</li>
+        <li>Enregistrements, transcriptions et pièces numérisées stockés sur le serveur de l'Inspection, accessibles aux seules personnes habilitées.</li>
+        <li>Pour chaque mission, un protocole écrit fixe le lieu de conservation, les accès, la durée et la destruction des données (loi n° 2013-450 du 19 juin 2013).</li>
+        <li>Aucun document de mission gardé à domicile : tout est remis au Cabinet au retour.</li>
+        <li>L'identité d'un signalant de bonne foi est protégée ; toute représaille est signalée au Président du Parti.</li>
+      </ul>
+      <div class="callout g"><h4>Si on vous interroge (presse, militants, réseaux)</h4><p>« L'Inspection Générale conduit une mission confiée par les instances du Parti. Elle entend toutes les parties et établit les faits. Son rapport est remis au Président du Parti, à qui il appartient d'en décider les suites. Je ne peux pas en dire davantage. » Toute sollicitation d'un journaliste est signalée le jour même au Cabinet.</p></div>
+    </div></div></div>
+  </section>
+
+  <!-- GLOSSAIRE -->
+  <section class="section" id="sec-glossaire">
+    <div class="sec-kicker">Repères</div>
+    <h1 class="sec-h1">Glossaire</h1>
+    <p class="sec-lead">Pour cadrer le vocabulaire et éviter les interprétations divergentes.</p>
+    <div id="gloss-host"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="sec-faq">
+    <div class="sec-kicker">Repères</div>
+    <h1 class="sec-h1">Questions fréquentes</h1>
+    <p class="sec-lead">Les réponses courtes aux questions qui reviennent le plus souvent sur le terrain.</p>
+    <div id="faq-host"></div>
+  </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div><b>Inspection Générale du RHDP</b> — Bibliothèque des Inspecteurs · Document interne, confidentiel</div>
+  <div class="fl">Développée par STRATEGEO</div>
+</footer>
+
+<button class="backtop" id="backtop" aria-label="Haut de page">↑</button>
+
+<!-- FAVICON MODAL -->
+<div class="modal" id="fav-modal">
+  <div class="modal-card">
+    <h3>Choisir un favicon</h3>
+    <p class="hint">Trois propositions inspirées du logo du RHDP, portant les initiales « IG RHDP ». Votre choix est conservé sur cet appareil.</p>
+    <div class="fav-opts" id="fav-opts"></div>
+    <div class="close-row">
+      <button class="tbtn" id="fav-cancel">Fermer</button>
+      <button class="tbtn primary" id="fav-apply">Appliquer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LOGO = "data:image/jpeg;base64,/9j/4Q/+RXhpZgAATU0AKgAAAAgABgESAAMAAAABAAEAAAEaAAUAAAABAAAAVgEbAAUAAAABAAAAXgEoAAMAAAABAAIAAAITAAMAAAABAAEAAIdpAAQAAAABAAAAZgAAAAAAAABIAAAAAQAAAEgAAAABAAeQAAAHAAAABDAyMjGRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAANqgAwAEAAAAAQAAAOakBgADAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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";
+document.querySelectorAll('.model-doc .mh img, .logo-box img').forEach(i=>{});
+
+/* ===== Favicons (3 variantes, initiales IG RHDP) ===== */
+const FAVICONS = {
+  1:`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='#ED7D00'/><text x='32' y='33' font-family='Georgia,serif' font-size='26' font-weight='700' fill='#fff' text-anchor='middle'>IG</text><rect x='12' y='40' width='40' height='13' rx='3' fill='#009A44'/><text x='32' y='50' font-family='Arial,sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle' letter-spacing='1'>RHDP</text></svg>`,
+  2:`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='#fff' stroke='#ED7D00' stroke-width='4'/><text x='32' y='30' font-family='Georgia,serif' font-size='24' font-weight='700' fill='#ED7D00' text-anchor='middle'>IG</text><text x='32' y='48' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='#009A44' text-anchor='middle' letter-spacing='1.5'>RHDP</text></svg>`,
+  3:`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='#009A44'/><rect width='64' height='34' rx='13' fill='#ED7D00'/><rect y='21' width='64' height='13' fill='#ED7D00'/><text x='32' y='27' font-family='Georgia,serif' font-size='20' font-weight='700' fill='#fff' text-anchor='middle'>IG</text><text x='32' y='50' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='#fff' text-anchor='middle' letter-spacing='1.5'>RHDP</text></svg>`
+};
+function favURI(n){return 'data:image/svg+xml;utf8,'+encodeURIComponent(FAVICONS[n]);}
+let currentFav = 1;
+try{ const s=localStorage.getItem('ig_fav'); if(s){currentFav=parseInt(s);} }catch(e){}
+function applyFav(n){currentFav=n;const u=favURI(n);document.getElementById('favicon').href=u;document.getElementById('appletouch').href=u;try{localStorage.setItem('ig_fav',String(n));}catch(e){}}
+applyFav(currentFav);
+(function(){const host=document.getElementById('fav-opts');[1,2,3].forEach(n=>{const d=document.createElement('div');d.className='fav-opt'+(n===currentFav?' sel':'');d.innerHTML=FAVICONS[n]+`<div class='fl'>Option ${n}</div>`;d.onclick=()=>{host.querySelectorAll('.fav-opt').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');d.dataset.pick=1;host.dataset.pick=n;};host.appendChild(d);});host.dataset.pick=currentFav;})();
+document.getElementById('btn-fav').onclick=()=>document.getElementById('fav-modal').classList.add('open');
+document.getElementById('fav-cancel').onclick=()=>document.getElementById('fav-modal').classList.remove('open');
+document.getElementById('fav-apply').onclick=()=>{applyFav(parseInt(document.getElementById('fav-opts').dataset.pick));document.getElementById('fav-modal').classList.remove('open');};
+document.getElementById('fav-modal').onclick=e=>{if(e.target.id==='fav-modal')e.target.classList.remove('open');};
+
+/* ===== Navigation ===== */
+const sidebar=document.getElementById('sidebar'), backdrop=document.getElementById('backdrop');
+function closeNav(){sidebar.classList.remove('open');backdrop.classList.remove('open');}
+document.getElementById('burger').onclick=()=>{sidebar.classList.toggle('open');backdrop.classList.toggle('open');};
+backdrop.onclick=closeNav;
+function go(sec){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('sec-'+sec); if(el)el.classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.sec===sec));
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+  closeNav();
+}
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.sec));
+document.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>go(c.dataset.go));
+
+/* ===== Accordions ===== */
+document.addEventListener('click',e=>{const h=e.target.closest('.acc-h');if(h){h.parentElement.classList.toggle('open');}});
+
+/* ===== Référentiel data ===== */
+const DOMAINES=[
+ {t:'1 — Légalité statutaire',pts:['PV d\'installation officiel disponible','Acte de désignation / élection du bureau valide','Respect des Statuts 2025 et du RI','Reconnaissance par la Coordination Régionale']},
+ {t:'2 — Organisation interne',pts:['Composition complète du bureau (tous postes pourvus)','Organigramme affiché et à jour','Règlement intérieur local adopté (le cas échéant)','Répartition claire des rôles et responsabilités']},
+ {t:'3 — Registres et archives',pts:['Registre des militants tenu et à jour','Registre des réunions / PV signés','Registre du courrier (arrivée / départ)','Archivage physique et numérique fiable']},
+ {t:'4 — Fichier électronique des militants',pts:['Accès et usage effectif de la plateforme d\'enrôlement','Nombre de militants enrôlés vs objectif','Distribution des cartes de militants','Formation des opérateurs locaux']},
+ {t:'5 — Finances et trésorerie',pts:['Livre-journal, livre de cotisation et inventaire tenus et à jour (art. 44-4 RI)','Pièces justificatives classées (recettes / dépenses)','Cotisations tracées et reversées au compte central (art. 41-5 RI) ; pièces transmises avant le 5 du mois','Conformité au seuil de cotisations statutaires']},
+ {t:'6 — Mobilisation et activités',pts:['Sessions statutaires tenues à la périodicité prévue, avec PV','Comités de Base opérationnels (ratio actifs)','Activités de proximité (visites, sensibilisation)','Sessions de formation et nombre de militants formés']},
+ {t:'7 — Discipline et cohésion',pts:['Aucun cas d\'indiscipline non traité','Conflits portés, si besoin, devant le Conseil des Sages et de Médiation','Posture conforme sur les réseaux sociaux','Place des femmes et des jeunes ; cohésion entre composantes']},
+ {t:'8 — Image et communication',pts:['Affichage logo et drapeau RHDP au siège','Respect de la charte graphique (Orange / Blanc / Vert)','Page locale / groupe WhatsApp officiel animé','Relais des communications officielles du Parti']},
+ {t:'9 — Relations avec élus et institutions',pts:['Coopération avec les élus RHDP du territoire','Implication dans les programmes d\'action gouvernementale','Relations apaisées avec les autorités administratives','Reporting vers la Coordination Régionale']},
+ {t:'10 — Planification et reporting',pts:['Plan d\'action annuel local validé','Reporting périodique transmis à la Coordination Régionale','Tableau de bord d\'activité tenu et à jour','Bilan annuel produit et archivé']}
+];
+(function(){
+  const host=document.getElementById('ref-domaines');
+  DOMAINES.forEach(d=>{
+    const acc=document.createElement('div');acc.className='acc';
+    acc.innerHTML=`<div class='acc-h'><span class='tag'>10 pts</span> Domaine ${d.t} <span class='chev'>›</span></div><div class='acc-b'><ul class='doc' style='padding-left:1.1em;margin:4px 0 0'>${d.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`;
+    host.appendChild(acc);
+  });
+  const sg=document.getElementById('score-grid');
+  DOMAINES.forEach((d,i)=>{
+    const lab=document.createElement('label');lab.innerHTML=`<span>Domaine ${d.t.split(' — ')[0]}</span><div class='sub'>${d.t.split(' — ')[1]}</div>`;
+    const inp=document.createElement('input');inp.type='number';inp.min=0;inp.max=10;inp.value='';inp.dataset.i=i;inp.placeholder='/10';
+    inp.oninput=recalc; sg.appendChild(lab); sg.appendChild(inp);
+  });
+})();
+function recalc(){
+  let tot=0;document.querySelectorAll('#score-grid input').forEach(inp=>{let v=parseFloat(inp.value);if(isNaN(v))v=0;if(v<0)v=0;if(v>10)v=10;tot+=v;});
+  const num=document.getElementById('score-num');num.textContent=tot;
+  document.getElementById('score-bar').style.width=tot+'%';
+  let c='—',col='#948B7E';
+  if(tot>=90){c='A — Exemplaire';col='#009A44';}
+  else if(tot>=75){c='B — Conforme';col='#009A44';}
+  else if(tot>=50){c='C — À consolider';col='#ED7D00';}
+  else if(tot>=30){c='D — Défaillant';col='#C96800';}
+  else {c='E — Critique';col='#B3261E';}
+  const cls=document.getElementById('score-cls');cls.textContent=c;cls.style.color=col;cls.style.borderColor=col;
+}
+
+/* ===== Annuaire persistence ===== */
+const ANNK='ig_annuaire_v1';
+function loadAnn(){try{const d=JSON.parse(localStorage.getItem(ANNK)||'null');if(!d)return;const cells=document.querySelectorAll('#annuaire td.editable');d.forEach((v,i)=>{if(cells[i]!==undefined)cells[i].textContent=v;});}catch(e){}}
+document.getElementById('ann-save').onclick=()=>{try{const v=[...document.querySelectorAll('#annuaire td.editable')].map(c=>c.textContent);localStorage.setItem(ANNK,JSON.stringify(v));document.getElementById('ann-save').textContent='Enregistré ✓';setTimeout(()=>document.getElementById('ann-save').textContent='Enregistrer l\'annuaire',1500);}catch(e){alert('Enregistrement impossible sur cet appareil.');}};
+document.getElementById('ann-add').onclick=()=>{const tb=document.querySelector('#annuaire tbody');const tr=document.createElement('tr');tr.innerHTML=`<td class='editable' contenteditable>Inspecteur</td><td class='editable' contenteditable></td><td class='editable' contenteditable></td><td class='editable' contenteditable></td>`;tb.appendChild(tr);};
+document.getElementById('ann-clear').onclick=()=>{if(confirm('Vider tous les champs renseignés ?')){document.querySelectorAll('#annuaire td.editable').forEach(c=>c.textContent='');try{localStorage.removeItem(ANNK);}catch(e){}}};
+loadAnn();
+
+/* ===== Glossaire ===== */
+const GLOSS=[
+ ['Ordre de mission','Acte signé par l\'Inspecteur Général qui mandate la mission. On n\'agit jamais sans lui. Toute action hors mandat expose son auteur aux mesures prévues par la Charte.'],
+ ['Saisine','Acte par lequel l\'Inspection est appelée à intervenir : Président du Parti, Président du Directoire ou Secrétaire Exécutif, programme annuel, ou saisine d\'office sur des faits graves et vérifiables.'],
+ ['Note de cadrage','Document d\'une à deux pages fixant l\'objet, le périmètre, le hors-champ, les personnes à entendre et le calendrier.'],
+ ['Matrice d\'enquête','Tableau reliant chaque question à sa source, à la pièce justificative attendue et au responsable, pour prouver que la mission a cherché toutes les réponses.'],
+ ['Contradictoire','Principe selon lequel toute personne visée par un constat défavorable reçoit l\'extrait qui la concerne et peut y répondre avant le rapport.'],
+ ['Déport','Retrait d\'un membre d\'un dossier où sa neutralité pourrait être mise en doute (structure d\'origine, lien familial, d\'affaires, d\'amitié). Décision consignée par écrit.'],
+ ['Registre des griefs','Relevé de chaque plainte : date, auteur, objet, éléments recueillis, qualification, suite proposée. Ouvert avant le terrain, clos avec le rapport.'],
+ ['Bordereau des pièces','Liste de chaque pièce demandée, reçue, non reçue ou refusée, avec sa date. Un refus de communication est un constat.'],
+ ['Qualification des faits','Classement de chaque fait : établi, partiellement établi, non établi, contredit.'],
+ ['Grille d\'inspection','Outil de notation du fonctionnement de la structure sur 100 points, répartis en dix domaines, menant à une classification de A à E.'],
+ ['Procédure accélérée','Variante de la procédure décidée par l\'Inspecteur Général en cas d\'urgence : délai total de 15 jours au lieu de 30.'],
+ ['Procès-verbal d\'audition','Seul document qui fait foi d\'une audience. Il consigne les déclarations, est relu et signé le jour même ; aucune copie n\'est remise à la personne entendue.'],
+ ['Devoir de réserve','Obligation de silence sur les dossiers, pendant et après les fonctions, sans limitation de durée.'],
+ ['Conseil de Discipline','Organe qui prononce les sanctions, saisi par le Secrétariat Exécutif (art. 47-1 RI). L\'Inspection ne sanctionne pas.'],
+ ['Conseil des Sages et de Médiation','Organe saisi lorsqu\'une situation relève du dialogue et de la conciliation plutôt que de la sanction.'],
+ ['Binôme','Règle selon laquelle toute audience se tient à deux inspecteurs : un conducteur, un rédacteur. Aucun inspecteur n\'entend seul.']
+];
+(function(){const host=document.getElementById('gloss-host');GLOSS.sort((a,b)=>a[0].localeCompare(b[0],'fr')).forEach(g=>{const a=document.createElement('div');a.className='acc';a.innerHTML=`<div class='acc-h'>${g[0]}<span class='chev'>›</span></div><div class='acc-b'><p style='margin:6px 0 0;color:var(--muted)'>${g[1]}</p></div>`;host.appendChild(a);});})();
+
+/* ===== FAQ ===== */
+const FAQ=[
+ ['Peut-on agir sans ordre de mission ?','Non. On n\'agit que sur ordre de mission signé par l\'Inspecteur Général. Toute action hors mandat expose son auteur aux mesures prévues par la Charte.'],
+ ['L\'Inspection peut-elle sanctionner ?','Non. Elle constate, vérifie, évalue et recommande. Les manquements susceptibles de sanction sont signalés au Président du Parti, avec copie au Secrétaire Exécutif aux fins de saisine du Conseil de Discipline (art. 47-1 RI).'],
+ ['Que faire d\'une dénonciation anonyme ?','Aucune suite. Seuls les signalements écrits et signés sont enregistrés et examinés ; un accusé de réception est adressé au signalant sous 15 jours ouvrables.'],
+ ['Peut-on entendre une personne seul ?','Non. Toute audience se tient à deux : un conducteur, un rédacteur. L\'audience est individuelle et dure une heure au plus.'],
+ ['Peut-on remettre une copie du PV à la personne entendue ?','Non. Le PV ne quitte pas le dossier. La personne peut ajouter des observations écrites annexées au PV.'],
+ ['À qui est remis le rapport ?','Au Président du Parti, seul destinataire, sous pli fermé « CONFIDENTIEL – PERSONNEL ». Aucune diffusion sans son accord écrit. Lorsqu\'une autorité a demandé la mission, le rapport lui est transmis sous son couvert ou en copie.'],
+ ['Quel est le délai d\'une mission ?','30 jours à compter du lancement, 15 jours en procédure accélérée, sauf délai fixé par l\'autorité de saisine. Prorogation possible une seule fois, sur décision écrite et motivée de l\'Inspecteur Général.'],
+ ['Que faire si une structure refuse de communiquer une pièce ?','Demander par écrit, noter la date et le refus au bordereau. Le refus de communication est un constat consigné au rapport (art. 16 RI de l\'IG).'],
+ ['Peut-on accepter un repas ou un cadeau sur le terrain ?','Non. L\'Inspecteur s\'interdit de solliciter ou d\'accepter tout don, cadeau, repas, somme ou avantage. Refuser poliment et le signaler au chef de mission.'],
+ ['Peut-on parler d\'une mission sur WhatsApp ou les réseaux sociaux ?','Non. Aucune donnée nominative sur WhatsApp ni sur un réseau social. Le devoir de réserve demeure après la cessation des fonctions, sans limitation de durée.'],
+ ['Que dire à un journaliste ?','« L\'Inspection Générale conduit une mission confiée par les instances du Parti. Elle entend toutes les parties et établit les faits. Son rapport est remis au Président du Parti, à qui il appartient d\'en décider les suites. » Signaler la sollicitation au Cabinet le jour même.'],
+ ['Quand faut-il se déporter ?','Dès qu\'un lien (structure d\'origine ou dont on a été membre dans les trois dernières années, lien familial, d\'affaires, d\'alliance ou d\'amitié) peut affecter la neutralité, réelle ou perçue. Prévenir l\'Inspecteur Général, qui réattribue le dossier.']
+];
+(function(){const host=document.getElementById('faq-host');FAQ.forEach(f=>{const a=document.createElement('div');a.className='acc';a.innerHTML=`<div class='acc-h'>${f[0]}<span class='chev'>›</span></div><div class='acc-b'><p style='margin:6px 0 0;color:var(--muted)'>${f[1]}</p></div>`;host.appendChild(a);});})();
+
+/* ===== Modèles ===== */
+const F='<span class="fld"></span>', L='<div class="fline"></div>', C='<span class="chk"></span>';
+function mh(title){return `<div class='mh'><img src='${LOGO}' alt=''><div><div class='mt'>Inspection Générale du RHDP · L'Inspecteur Général · Le Cabinet de l'IG</div><div class='mn'>${title}</div></div></div>`;}
+const MODELS={
+ om:`<div class='model-doc'>${mh('Ordre de mission')}
+  <p>N° ${F}/OM/IG-RHDP/2026 — Abidjan, le ${F}</p>
+  <p>L'Inspecteur Général du RHDP, Vu les Statuts (art. 26), Vu le Règlement Intérieur (art. 23, 37 et 45), Vu la Décision portant organisation de l'Inspection Générale, Vu le programme annuel validé ou la saisine N° ${F} du ${F} ;</p>
+  <h4>Donne ordre de mission à</h4>
+  <p>Chef de mission : ${F} — Badge IG : ${F}</p>
+  <p>Inspecteurs : ${L}${L}</p>
+  <h4>Objet de la mission</h4>
+  <p>${C}Audit d'installation ${C}Contrôle administratif ${C}Contrôle financier ${C}Vérification de faits signalés ${C}Évaluation de la mobilisation ${C}Veille post-électorale ${C}Mission spéciale du Président ${C}Mission demandée par le Directoire / Secrétaire Exécutif</p>
+  <p>Description : ${L}${L}</p>
+  <h4>Structure(s) contrôlée(s)</h4>
+  <p>Type et désignation : ${L} Région / Département : ${F} Responsable : ${F}</p>
+  <h4>Période</h4>
+  <p>Du ${F} au ${F} — Durée : ${F} jour(s). Procédure : ${C}normale (30 j) ${C}accélérée (15 j). Rapport attendu le ${F}.</p>
+  <h4>Moyens</h4>
+  <p>Véhicule N° ${F} — Frais : ${F} FCFA — Matériel : badge IG, grilles, modèles PV, dossier de structure.</p>
+  <h4>Obligations des structures contrôlées</h4>
+  <p>Faciliter l'accès aux locaux et documents ; répondre aux convocations ; communiquer registres, livres de caisse, PV et pièces ; apporter assistance. Tout refus ou obstruction sera mentionné au rapport et transmis au Président du Parti.</p>
+  <h4>Obligations de la mission</h4>
+  <p>Respecter la Charte de déontologie ; strict devoir de réserve ; constats fondés sur pièces ; remise du rapport dans les délais ; communication écrite des constats aux personnes mises en cause ; déclaration d'absence de conflit d'intérêts signée avant le départ.</p>
+  <p style='margin-top:18px'>Fait à Abidjan, le ${F}<br>L'Inspecteur Général du RHDP — M. Alain-Richard DONWAHI (signature et cachet)</p>
+  <p>Visa du Cabinet : ${F} — Visa du Chef de mission : ${F}</p>
+ </div>`,
+ lc:`<div class='model-doc'>${mh('Lettre de convocation')}
+  <p>N° ${F}/LC/IG-RHDP/2026 — Abidjan, le ${F}</p>
+  <p>Référence : Ordre de mission N° ${F}/OM/IG-RHDP/2026 du ${F}</p>
+  <p>À Monsieur / Madame ${F} — Qualité : ${F} — Structure : ${F} — Localité : ${F}</p>
+  <p><b>Objet : Convocation pour audition dans le cadre d'une mission d'inspection</b></p>
+  <p>Camarade Militante, Camarade Militant,</p>
+  <p>Dans le cadre des missions de contrôle et d'évaluation dévolues à l'Inspection Générale (art. 26 des Statuts, art. 23 du Règlement Intérieur et Décision portant organisation de l'IG), et en exécution de l'ordre de mission cité en référence, j'ai l'honneur de vous convoquer pour une audition.</p>
+  <h4>Modalités</h4>
+  <p>Date : ${F} — Heure : ${F} (présentez-vous 30 minutes à l'avance) — Lieu : ${F}</p>
+  <p>Inspecteurs conducteurs : ${L}</p>
+  <h4>Objet de l'audition</h4><p>${L}${L}</p>
+  <h4>Documents à apporter</h4>
+  <p>Pièce d'identité en cours de validité ; carte de militant ; acte de nomination ou d'élection ; tout document utile : ${L}</p>
+  <h4>Vos droits et obligations</h4>
+  <p>L'audition relève d'une procédure interne au Parti. Vos déclarations seront consignées dans un PV relu et soumis à signature ; l'audition n'est enregistrée qu'avec votre accord écrit. Vous pouvez ajouter des observations écrites. Si des faits vous sont reprochés, les constats vous seront communiqués par écrit et vous pourrez y répondre sous 10 jours (3 jours ouvrables en procédure accélérée).</p>
+  <h4>Empêchement</h4>
+  <p>Informez le Cabinet de l'IG au moins 48 heures à l'avance, en proposant une date de report dans la limite de 7 jours. À défaut, votre carence sera consignée au rapport.</p>
+  <p>Vive le RHDP, Vive la Côte d'Ivoire.<br>L'Inspecteur Général du RHDP — M. Alain-Richard DONWAHI (signature et cachet)</p>
+  <h4>Accusé de réception</h4>
+  <p>Je soussigné(e) ${F} reconnais avoir reçu la présente convocation le ${F} à ${F}. Mode : ${C}mains propres ${C}notification électronique. Signature : ${F}</p>
+ </div>`,
+ pv:`<div class='model-doc'>${mh('Procès-verbal d\'audition')}
+  <p>N° ${F}/PVA/IG-RHDP/2026 — Réf. OM : ${F} — Réf. LC : ${F}</p>
+  <h4>I. Cadre de l'audition</h4>
+  <p>Date : ${F} — Début : ${F} — Fin : ${F} — Lieu : ${F}</p>
+  <p>Mission : ${F} — Structure(s) : ${F}</p>
+  <h4>II. Identité de la personne auditionnée</h4>
+  <p>Nom et Prénoms : ${F}<br>Date et lieu de naissance : ${F}<br>Pièce d'identité : ${F}<br>Qualité au RHDP : ${F} — Structure : ${F} — N° carte militant : ${F}<br>Téléphone : ${F}</p>
+  <h4>III. Équipe d'audition</h4>
+  <p>Conducteur : ${F} — Rédacteur : ${F} — Témoin : ${F}</p>
+  <h4>IV. Rappel des droits</h4>
+  <p>Procédure interne au RHDP, ni judiciaire ni disciplinaire ; déclarations consignées et relues avant signature ; possibilité de rectifier et d'ajouter des observations ; confidentialité ; aucun enregistrement sans accord écrit.</p>
+  <p>Accord à l'enregistrement : ${C}oui ${C}non — Signature de prise de connaissance : ${F}</p>
+  <h4>V. Objet de l'audition</h4><p>${L}</p>
+  <h4>VI. Déclarations</h4>
+  <p>Q1 : ${L} R : ${L}</p><p>Q2 : ${L} R : ${L}</p><p>Q3 : ${L} R : ${L}</p>
+  <h4>VII. Pièces remises</h4><p>${L}${L}</p>
+  <h4>VIII. Observations libres</h4><p>${L}${L}</p>
+  <h4>IX. Clôture</h4>
+  <p>Après lecture intégrale, la personne déclare : ${C}déclarations fidèlement transcrites ${C}confirme ses déclarations ${C}apporte les rectifications ci-dessus ${C}refuse de signer (motif).</p>
+  <p>Mention manuscrite (« Lu et approuvé » ou motif de refus) : ${L}</p>
+  <h4>X. Signatures</h4>
+  <p>Personne auditionnée : ${F} — Conducteur : ${F} — Rédacteur : ${F} — Témoin : ${F}</p>
+  <p class='hint' style='font-family:var(--sans)'>Aucune copie n'est remise à la personne auditionnée. Seul le PV signé fait foi.</p>
+ </div>`,
+ gi:`<div class='model-doc'>${mh('Grille d\'inspection')}
+  <p>N° ${F}/GI/IG-RHDP/2026 — Réf. OM : ${F}</p>
+  <p>Structure : ${F} — Type : ${F} — Région / Département : ${F} — Responsable rencontré : ${F}</p>
+  <p>Équipe : Chef de mission ${F} — Inspecteur ${F} — Inspecteur ${F} — Date(s) : du ${F} au ${F}</p>
+  <p class='hint' style='font-family:var(--sans)'>Échelle : 0 absent · 2 insuffisant · 5 partiel · 8 conforme · 10 exemplaire. Chaque domaine vaut 10 points.</p>
+  <table class='tbl' style='font-family:var(--sans)'><thead><tr><th>Domaine</th><th class='r'>Note /10</th></tr></thead><tbody>
+  ${DOMAINES.map(d=>`<tr><td>${d.t.replace(/^\\d+ — /,'')}</td><td class='r'></td></tr>`).join('')}
+  <tr><td><b>TOTAL</b></td><td class='r'><b>/100</b></td></tr>
+  </tbody></table>
+  <h4>Classification</h4>
+  <p>${C}A Exemplaire (90-100) ${C}B Conforme (75-89) ${C}C À consolider (50-74) ${C}D Défaillant (30-49) ${C}E Critique (0-29)</p>
+  <h4>Points forts relevés</h4><p>${L}${L}</p>
+  <h4>Dysfonctionnements constatés</h4><p>${L}${L}</p>
+  <h4>Recommandations immédiates (mesure / responsable / échéance)</h4><p>${L}${L}</p>
+  <h4>Signatures</h4><p>Chef de mission : ${F} — Inspecteurs : ${F} ${F} — Responsable de la structure : ${F}</p>
+ </div>`,
+ rap:`<div class='model-doc'>${mh('Rapport d\'inspection')}
+  <p>N° ${F}/RAP/IG-RHDP/2026 — CONFIDENTIEL – DESTINATAIRE EXCLUSIF</p>
+  <p>Objet : ${F} — Structure(s) : ${F} — Période : du ${F} au ${F} — Chef de mission : ${F}</p>
+  <p>Destinataire principal : Monsieur le Président du RHDP, S.E.M. Alassane OUATTARA. Pour information (sur arbitrage) : Président du Directoire, Secrétaire Exécutif.</p>
+  <h4>1. Résumé exécutif</h4><p>Contexte : ${L} Principaux constats : ${L} Note globale : ${F}/100 — Classification : ${F}</p>
+  <h4>2. Cadre et références</h4><p>Base : art. 26 des Statuts ; art. 23, 37 et 45 du RI ; Décision portant organisation de l'IG. Ordre de mission N° ${F} du ${F}. Autorité de saisine : ${F}.</p>
+  <h4>3. Méthodologie</h4><p>Documents consultés, personnes auditionnées (PV en annexe), visites de terrain, limites, contradictoire : constats communiqués le ${F}, réponses reçues le ${F}.</p>
+  <h4>4. Constats par domaine</h4><p>Pour chacun des 10 domaines : constats objectifs, pièces, note /10. Synthèse : ${F}/100.</p>
+  <h4>5. Analyse des risques</h4><p>Politique / cohésion, financier, mobilisation, image, discipline, électoral : niveau et impact.</p>
+  <h4>6. Recommandations</h4><p>Court terme (30 j), moyen terme (90 j), long terme (6 mois) — chacune : mesure, responsable, échéance, indicateur.</p>
+  <h4>7. Suites recommandées et encouragements</h4><p>Mesure corrective / Médiation (Conseil des Sages) / Transmission au Secrétariat Exécutif pour saisine du Conseil de Discipline. Encouragements : lettre de félicitations / proposition au Conseil de l'Ordre.</p>
+  <h4>8. Conclusion générale</h4><p>${L}${L}</p>
+  <h4>9. Annexes</h4><p>Ordre de mission ; convocations et accusés ; PV d'auditions ; grilles complétées ; pièces probantes ; listes de présence ; constats notifiés et réponses ; registre des griefs et bordereau ; déclarations de conflit d'intérêts et décisions de déport.</p>
+  <h4>10. Signatures</h4><p>Chef de mission : ${F} — Inspecteurs : ${F} ${F} — Visa de l'Inspecteur Général (M. Alain-Richard DONWAHI), vu et transmis au Président du RHDP.</p>
+ </div>`,
+ cl:`<div class='model-doc'>${mh('Check-list de déploiement')}
+  <p>N° ${F}/CL/IG-RHDP/2026 — Réf. OM : ${F} — Mission : ${F} — Zone / Région : ${F} — Chef de mission : ${F} — Départ : ${F}</p>
+  <h4>1. Administratif et juridique</h4>
+  <p>${C}Ordre de mission signé (3 ex.) ${C}Note de cadrage et matrice validées ${C}Convocations signées et adressées par l'Inspection ${C}Charte signée par chaque inspecteur ${C}Déclarations d'absence de conflit d'intérêts ${C}Badge IG + pièce d'identité ${C}Carte de militant à jour ${C}Autorisation de véhicule ${C}Lettre d'information à la structure</p>
+  <h4>2. Documents de travail</h4>
+  <p>${C}Grilles vierges (10/structure) ${C}Modèles de PV (10) ${C}Convocations vierges (5) ${C}Registre des missions ${C}Statuts, RI du Parti, Décision IG, RI de l'IG ${C}Dossier historique de la structure ${C}Cartographie territoriale ${C}Guide de l'inspecteur ${C}Registre des griefs et bordereau ouverts ${C}Protocole de données et éléments de langage ${C}Formulaires d'accord et listes de présence</p>
+  <h4>3. Matériel et logistique</h4>
+  <p>${C}Téléphone chargé + powerbank ${C}Smartphone de l'Inspection (photos lieux/pièces) ${C}Ordinateur + chargeur ${C}Accès serveur sécurisé ${C}Chemises et fournitures ${C}Tampon IG ${C}Tenue sobre aux couleurs RHDP</p>
+  <h4>4. Pré-contact</h4>
+  <p>${C}Lettre d'information remise ${C}Coordonnateur Régional informé 72 h avant ${C}Rendez-vous confirmé ${C}Disponibilité du local vérifiée ${C}Briefing de l'équipe ${C}Plan de route au Cabinet ${C}Contact de sécurité local</p>
+  <h4>5. Sécurité et éthique</h4>
+  <p>${C}Rappel : aucun cadeau ni avantage ${C}Rappel : devoir de réserve, aucun réseau social ${C}Numéro d'urgence IG enregistré ${C}Coordonnées du Cabinet ${C}Contact d'urgence transmis</p>
+  <h4>6. Retour de mission</h4>
+  <p>${C}Restitution à chaud (procédure seulement) ${C}Constats provisoires envoyés (réponse sous 10 j) ${C}Dossier + scan au Cabinet ${C}Archivage sur serveur sécurisé ${C}Registre des missions mis à jour ${C}Débriefing avec l'Inspecteur Général</p>
+  <h4>Validation avant départ</h4><p>Chef de mission : ${F} — Visa Cabinet IG : ${F} — Vu Inspecteur Général : ${F}</p>
+  <p class='hint' style='font-family:var(--sans)'>« Une mission mal préparée est une mission qui échoue. La discipline commence par la check-list. »</p>
+ </div>`
+};
+(function(){const host=document.getElementById('models-host');Object.keys(MODELS).forEach((k,i)=>{const d=document.createElement('div');d.className='model'+(i===0?' on':'');d.dataset.m=k;d.innerHTML=MODELS[k];host.appendChild(d);});})();
+document.querySelectorAll('.model-switch button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.model-switch button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.model').forEach(m=>m.classList.toggle('on',m.dataset.m===b.dataset.m));
+});
+document.getElementById('btn-print-model').onclick=()=>window.print();
+document.getElementById('btn-print').onclick=()=>window.print();
+
+/* ===== Search ===== */
+function buildIndex(){
+  const idx=[];
+  document.querySelectorAll('.section').forEach(sec=>{
+    if(sec.id==='sec-recherche')return;
+    const secId=sec.id.replace('sec-','');
+    const navA=document.querySelector(`.nav a[data-sec="${secId}"]`);
+    const secName=navA?navA.textContent.trim():secId;
+    sec.querySelectorAll('h2,h3,h4,p,li,td,.acc-h,.card h3').forEach(el=>{
+      const t=el.textContent.replace(/\s+/g,' ').trim();
+      if(t.length>14)idx.push({sec:secId,secName,text:t,el});
+    });
+  });
+  return idx;
+}
+let IDX=null;
+const input=document.getElementById('search');
+input.addEventListener('input',()=>{
+  const q=input.value.trim().toLowerCase();
+  if(q.length<2){if(document.getElementById('sec-recherche').classList.contains('active'))go('accueil');return;}
+  if(!IDX)IDX=buildIndex();
+  const terms=q.split(/\s+/);
+  const hits=[];const seen=new Set();
+  for(const it of IDX){const low=it.text.toLowerCase();if(terms.every(t=>low.includes(t))){const key=it.secName+'|'+it.text;if(!seen.has(key)){seen.add(key);hits.push(it);}}if(hits.length>=40)break;}
+  renderSearch(q,hits);
+});
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function hl(text,q){let out=esc(text);q.split(/\s+/).forEach(t=>{if(t.length<2)return;const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>');});return out;}
+function renderSearch(q,hits){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-recherche').classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('search-sum').textContent=hits.length?`${hits.length} passage(s) correspondant à « ${q} »`:`Aucun résultat pour « ${q} ».`;
+  const host=document.getElementById('search-results');host.innerHTML='';
+  hits.forEach(h=>{const d=document.createElement('div');d.className='sr-item';let x=h.text;if(x.length>220)x=x.slice(0,220)+'…';d.innerHTML=`<div class='srs'>${h.secName}</div><div class='srx'>${hl(x,q)}</div>`;d.onclick=()=>{go(h.sec);setTimeout(()=>{const acc=h.el.closest('.acc');if(acc)acc.classList.add('open');h.el.scrollIntoView({behavior:'smooth',block:'center'});h.el.style.transition='background .3s';h.el.style.background='#FBD9AE';setTimeout(()=>h.el.style.background='',1200);},120);};host.appendChild(d);});
+}
+
+/* ===== Back to top ===== */
+const bt=document.getElementById('backtop');
+window.addEventListener('scroll',()=>{bt.classList.toggle('show',window.scrollY>400);});
+bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* ===== Offline / installation ===== */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+// Manifest (offline-capable, installable) via Blob
+(function(){try{
+  const icon=favURI(currentFav);
+  const manifest={name:"Bibliothèque des Inspecteurs — IG RHDP",short_name:"IG RHDP",start_url:".",display:"standalone",background_color:"#FFFFFF",theme_color:"#ED7D00",icons:[{src:icon,sizes:"any",type:"image/svg+xml"}]};
+  const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(blob);document.head.appendChild(l);
+}catch(e){}})();
+const APP_FILE='Bibliotheque_des_Inspecteurs_IG_RHDP.html';
+const INSTALL_MSG="Application enregistrée.\n\nOuvrez le fichier « "+APP_FILE+" » depuis votre téléphone ou votre ordinateur : elle fonctionne entièrement hors-ligne.\n\nSur mobile, utilisez « Ajouter à l'écran d'accueil » depuis votre navigateur pour l'installer comme une application.";
+function appHTML(){return '<!DOCTYPE html>\n'+document.documentElement.outerHTML;}
+function blobDownload(){
+  try{
+    const blob=new Blob([appHTML()],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=APP_FILE;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>alert(INSTALL_MSG),300);return true;
+  }catch(e){return false;}
+}
+document.getElementById('btn-install').onclick=async()=>{
+  if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice;}catch(e){}deferredPrompt=null;return;}
+  // Dans le visualiseur Claude : passer par la capacité de téléchargement
+  if(window.claude&&typeof claude.use==='function'){
+    try{
+      const dl=await claude.use('downloads');
+      if(dl){
+        try{await dl.save({filename:APP_FILE,data:appHTML()});alert(INSTALL_MSG);}
+        catch(e){if(e&&e.code==='declined')return;blobDownload();}
+        return;
+      }
+    }catch(e){}
+  }
+  // Hors visualiseur (fichier autonome, ordinateur ou téléphone)
+  if(!blobDownload())alert("Téléchargement impossible sur cet appareil.");
+};
+</script>
+</body>
+</html>
