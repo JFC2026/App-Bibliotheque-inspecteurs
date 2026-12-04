@@ -551,7 +551,7 @@ mark{background:#FBD9AE;color:inherit;padding:0 1px;border-radius:2px}
     <h1 class="sec-h1">Code de déontologie</h1>
     <p class="sec-lead">Charte d'éthique et de déontologie de l'Inspecteur du RHDP (V2). Dans un corps de contrôle, elle a la même force que les procédures. Chaque membre la signe à sa prise de fonction.</p>
 
-    <div class="callout"><h4>Ce qui est strictement interdit en mission</h4><p>Donner son avis ou annoncer un constat ; promettre, conseiller, arbitrer ou réconcilier ; rapporter ce qu'un autre a dit ou révéler l'identité d'un plaignant ; photographier ou enregistrer une personne sans accord écrit ; accepter un cadeau, un repas, une somme ou un transport d'une personne entendue ; remettre une copie du procès-verbal à la personne entendue ; évoquer un dossier sur les réseaux sociaux ou avec un tiers, y compris sa famille.</p></div>
+    <div class="callout"><h4>Ce qui est strictement interdit en mission</h4><p>Donner son avis ou annoncer un constat ; promettre, conseiller, arbitrer ou réconcilier ; rapporter ce qu'un autre a dit ou révéler l'identité d'un plaignant ; photographier ou enregistrer une personne sans accord écrit ; accepter un cadeau, une somme d'argent ; remettre une copie du procès-verbal à la personne entendue ; évoquer un dossier sur les réseaux sociaux ou avec un tiers, y compris un membre de sa famille.</p></div>
 
     <div class="doc">
       <p style="font-style:italic;color:var(--muted)">Valeurs fondatrices de la famille houphouëtiste : Paix, Union, Discipline, Travail.</p>
@@ -650,6 +650,7 @@ mark{background:#FBD9AE;color:inherit;padding:0 1px;border-radius:2px}
       <button data-m="gi">Grille d'inspection</button>
       <button data-m="rap">Rapport d'inspection</button>
       <button data-m="cl">Check-list de déploiement</button>
+      <button data-m="es">Engagement solennel</button>
     </div>
     <div style="margin-bottom:16px" class="no-print"><button class="tbtn primary" id="btn-print-model">⎙ Imprimer / Exporter en PDF le modèle affiché</button></div>
     <div id="models-host"></div>
@@ -1006,6 +1007,29 @@ const MODELS={
   <p>${C}Restitution à chaud (procédure seulement) ${C}Constats provisoires envoyés (réponse sous 10 j) ${C}Dossier + scan au Cabinet ${C}Archivage sur serveur sécurisé ${C}Registre des missions mis à jour ${C}Débriefing avec l'Inspecteur Général</p>
   <h4>Validation avant départ</h4><p>Chef de mission : ${F} — Visa Cabinet IG : ${F} — Vu Inspecteur Général : ${F}</p>
   <p class='hint' style='font-family:var(--sans)'>« Une mission mal préparée est une mission qui échoue. La discipline commence par la check-list. »</p>
+ </div>`,
+ es:`<div class='model-doc'>${mh('Engagement solennel')}
+  <p style='font-weight:700'>Article 10 — Engagement solennel (Charte d'éthique et de déontologie de l'Inspecteur du RHDP)</p>
+  <p>Je soussigné(e) ${F}, né(e) le ${F} à ${F}, nommé(e) en qualité de ${F} au sein de l'Inspection Générale du RHDP par décision N° ${F} du ${F} ;</p>
+  <p>Déclare avoir pris connaissance, dans son intégralité, de la Charte d'Éthique et de Déontologie de l'Inspecteur du RHDP ;</p>
+  <p>M'engage, sur l'honneur, devant le Parti et la Nation, à :</p>
+  <ul style='margin:0 0 12px;padding-left:1.25em'>
+   <li>servir le RHDP avec loyauté, intégrité et discipline ;</li>
+   <li>exercer mes fonctions avec neutralité, courage et exemplarité ;</li>
+   <li>respecter le secret professionnel et le devoir de réserve absolus, pendant et après mes fonctions ;</li>
+   <li>accepter toutes les conséquences disciplinaires d'un manquement de ma part à la présente Charte.</li>
+  </ul>
+  <p style='font-weight:700'>Vive le RHDP, Vive la Côte d'Ivoire.</p>
+  <p>Fait à Abidjan, le ${F}</p>
+  <h4>L'Inspecteur(trice) engagé(e)</h4>
+  <p>Mention manuscrite obligatoire : « Lu et approuvé, je m'engage. »</p>
+  <p>${L}</p>
+  <p>Signature : ${F}</p>
+  <h4>Visa de l'Inspecteur Général du RHDP</h4>
+  <p>M. Alain-Richard DONWAHI — Signature et cachet : ${F} — Date : ${F}</p>
+  <h4>Visa du Président du Parti (ou de son représentant), lors de la prise de fonction</h4>
+  <p>${L}</p>
+  <p>Signature et cachet : ${F} — Date : ${F}</p>
  </div>`
 };
 (function(){const host=document.getElementById('models-host');Object.keys(MODELS).forEach((k,i)=>{const d=document.createElement('div');d.className='model'+(i===0?' on':'');d.dataset.m=k;d.innerHTML=MODELS[k];host.appendChild(d);});})();
